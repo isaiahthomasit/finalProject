@@ -91,7 +91,9 @@ public class Grammys{
       if(choice == 1){
         categoryMenu(ceremony);
       }
-      
+      else if (choice == 2){
+	nominationMenu(ceremony);
+      }
       else if(choice == 3){
         System.out.println("\ncasting votes...");
       }
@@ -134,7 +136,7 @@ public class Grammys{
         viewCategories(ceremony);
       }
       else if(choice == 3){
-        System.out.println("\nremoving a category...");
+        removeCategory(ceremony);
       }
       else if(choice == 4){
         System.out.println("\nreturning to ceremony menu...");
@@ -174,6 +176,69 @@ public class Grammys{
       }
     }
   } // end viewCategories()
+  
+  // removeCategory()
+  public void removeCategory(AwardsCeremony ceremony){
+    ArrayList<AwardCategory> categories = ceremony.getCategories();
+
+    if(categories.isEmpty()){
+      System.out.println("\nthere are no categories to remove.");
+    }
+    else{
+      System.out.println("\naward categories:");
+
+      for(int i = 0; i < categories.size(); i++){
+        System.out.println((i + 1) + ") " + categories.get(i).getName());
+      }
+
+      System.out.print("\nenter the number of the category to remove: ");
+      int choice = input.nextInt();
+
+      if(choice >= 1 && choice <= categories.size()){
+        AwardCategory removedCategory = categories.remove(choice - 1);
+
+        System.out.println("\n" + removedCategory.getName() + " has been removed!");
+      }
+      else{
+        System.out.println("\ninvalid category number.");
+      }
+    }
+  } // end removeCategory()
+
+  // nominationMenu()
+  public void nominationMenu(AwardsCeremony ceremony){
+    int choice = 0;
+
+    while(choice != 4){
+      System.out.println("\nnomination management");
+      System.out.println();
+      System.out.println("1) add a nominee");
+      System.out.println("2) view nominees");
+      System.out.println("3) remove a nominee");
+      System.out.println("4) return to ceremony menu");
+      System.out.println();
+
+      System.out.print("please select an option: ");
+      choice = input.nextInt();
+
+      if(choice == 1){
+        System.out.println("\nadding a nominee...");
+      }
+      else if(choice == 2){
+        System.out.println("\nviewing nominees...");
+      }
+      else if(choice == 3){
+        System.out.println("\nremoving a nominee...");
+      }
+      else if(choice == 4){
+        System.out.println("\nreturning to ceremony menu...");
+      }
+      else{
+        System.out.println("\ninvalid selection. try again.");
+      }
+
+    } // end while
+  } // end nominationMenu()
 
 } // end Grammys
 

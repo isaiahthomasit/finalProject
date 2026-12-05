@@ -1,9 +1,13 @@
+import java.util.ArrayList;
+
 public class AwardCategory{
   private String name;
+  private ArrayList<Nominee> nominees;
 
   // constructor
   public AwardCategory(String name){
     this.name = name;
+    nominees = new ArrayList<>();
   } // end AwardCategory()
 
   // getName()
@@ -11,5 +15,14 @@ public class AwardCategory{
     return name;
   } // end getName()
 
-} // end AwardCategory
+  // addNominee()
+  public void addNominee(Nominee nominee){
+    nominees.add(nominee);
+  } // end addNominee()
 
+  // getNominees()
+  public ArrayList<Nominee> getNominees(){
+    return nominees;
+  } // end getNominees()
+
+} // end AwardCategory
