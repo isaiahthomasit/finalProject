@@ -1,5 +1,5 @@
-# menu function
-```text
+# menu()
+```
 menu():
   initialize userChoice to -1
 
@@ -23,12 +23,79 @@ menu():
 
     else:
       print "Invalid! Please enter 0-2!
+end
 ```
-# createNewGrammys function
-createNewGrammys()
+# createNewGrammys()
+```
+createNewGrammys():
   prompt user to enter a year
   get year
 
-  
+  if year is invalid:
+    print error message
+    return
+  end if
 
-    
+  create new AwardsCeremony object
+  add ceremony to pastGrammys
+
+  call saveCeremonies()
+
+  print confirmation message
+
+  call ceremony menu
+end
+```
+# viewPastGrammys()
+```
+viewPastGrammys():
+  if pastGrammys is empty:
+    display "No past Grammys found"
+    return
+  end if
+
+  display all saved ceremonies
+
+  prompt user to select a ceremony
+  get selection
+
+  if selection is valid:
+    open selected ceremony
+
+  else
+    print error message
+
+  end if
+end
+```
+# saveCeremonies()
+```
+saveCeremonies():
+  open save file
+  for each ceremony in pastGrammys
+    write ceremony info into the file
+  end for
+
+  close save file
+end
+```
+# loadCeremonies()
+```
+loadCeremonies():
+  check if save file exists
+
+  if file does not exist
+    return
+  end if
+
+  open save file
+
+  while there is ceremony info to read
+    read ceremony information
+    create AwardsCeremony object
+    restore its saved information
+    add ceremony to pastGrammys
+  end while
+
+  close save file
+```
