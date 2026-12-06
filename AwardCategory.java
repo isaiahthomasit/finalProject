@@ -37,4 +37,21 @@ public class AwardCategory{
     voted = true;
   } // end setVoted()
 
+  // getWinner()
+  public Nominee getWinner(){
+    if(nominees.isEmpty()){
+      return null;
+    }
+
+    Nominee winner = nominees.get(0);
+
+    for(int i = 1; i < nominees.size(); i++){
+      if(nominees.get(i).getVotes() > winner.getVotes()){
+        winner = nominees.get(i);
+      }
+    }
+
+    return winner;
+  } // end getWinner()
+
 } // end AwardCategory

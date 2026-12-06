@@ -139,7 +139,7 @@ public class Grammys{
         removeCategory(ceremony);
       }
       else if(choice == 4){
-        System.out.println("\nreturning to ceremony menu...");
+        viewResults(ceremony);
       }
       else{
         System.out.println("\ninvalid selection. try again.");
@@ -422,6 +422,49 @@ public class Grammys{
       }
     }
   } // end castVote()
+ 
+  // viewResults()
+  public void viewResults(AwardsCeremony ceremony){
+    ArrayList<AwardCategory> categories = ceremony.getCategories();
+
+    if(categories.isEmpty()){
+      System.out.println("\nthere are no award categories yet.");
+    }
+    else{
+      System.out.println("\nselect an award category:");
+
+      for(int i = 0; i < categories.size(); i++){
+        System.out.println((i + 1) + ") " + categories.get(i).getName());
+      }
+
+      System.out.print("\nplease select a category: ");
+      int choice = input.nextInt();
+
+      if(choice >= 1 && choice <= categories.size()){
+        AwardCategory category = categories.get(choice - 1);
+        ArrayList<Nominee> nominees = category.getNominees();
+
+        if(nominees.isEmpty()){
+          System.out.println("\nthere are no nominees in this category.");
+        }
+        else{
+          System.out.println("\nvoting results for " + category.getName() + ":");
+
+          for(int i = 0; i < nominees.size(); i++){
+            System.out.println(nominees.get(i).getName() + " - " + nominees.get(i).getVotes() + " votes");
+          }
+
+          Nominee winner = category.getWinner();
+
+          System.out.println("\nwinner: " + winner.getName());
+          System.out.println("votes: " + winner.getVotes());
+        }
+      }
+      else{
+        System.out.println("\ninvalid category selection.");
+      }
+    }
+  } // end viewResults()
 
 } // end Grammys
 
