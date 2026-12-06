@@ -1,5 +1,11 @@
 import java.util.Scanner;
 import java.util.ArrayList;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.io.IOException;
+import java.io.FileNotFoundException;
 
 public class Grammys{
   private Scanner input;
@@ -9,6 +15,7 @@ public class Grammys{
   public Grammys(){
     input = new Scanner(System.in);
     pastGrammys = new ArrayList<>();
+    loadData();
   } // end Grammys()
 
   // start()
@@ -36,9 +43,10 @@ public class Grammys{
         createNewGrammys();
       }
       else if(choice == 2){
-        System.out.println("\nviewing past grammys...");
+        viewPastGrammys();
       }
       else if(choice == 3){
+	saveData();
         System.out.println("\nthank you for using the grammys!");
       }
       else{
@@ -98,10 +106,10 @@ public class Grammys{
         castVote(ceremony);
       }
       else if(choice == 4){
-        System.out.println("\nviewing voting results...");
+        viewResults(ceremony);
       }
       else if(choice == 5){
-        System.out.println("\nhosting awards ceremony...");
+        hostCeremony(ceremony);
       }
       else if(choice == 6){
         System.out.println("\nreturning to main menu...");
@@ -139,7 +147,7 @@ public class Grammys{
         removeCategory(ceremony);
       }
       else if(choice == 4){
-        viewResults(ceremony);
+        System.out.println("\nreturing to ceremony menu...");
       }
       else{
         System.out.println("\ninvalid selection. try again.");
@@ -465,6 +473,126 @@ public class Grammys{
       }
     }
   } // end viewResults()
+
+  // hostCeremony()
+  public void hostCeremony(AwardsCeremony ceremony){
+    ArrayList<AwardCategory> categories = ceremony.getCategories();
+
+    if(categories.isEmpty()){
+      System.out.println("\nthere are no award categories to announce.");
+    }
+    else{
+      System.out.println("\n______________________________");
+      System.out.println("       THE " + ceremony.getYear() + " GRAMMYS");
+      System.out.println("______________________________");
+
+      for(int i = 0; i < categories.size(); i++){
+        AwardCategory category = categories.get(i);
+        ArrayList<Nominee> nominees = category.getNominees();
+
+        System.out.println("\ncategory: " + category.getName());
+
+        if(nominees.isEmpty()){
+          System.out.println("no nominees were submitted.");
+        }
+        else{
+          Nominee winner = category.getWinner();
+
+          if(winner.getVotes() == 0){
+            System.out.println("no votes were cast.");
+          }
+          else{
+            int tieCount = 0;
+
+            for(int j = 0; j < nominees.size(); j++){
+              if(nominees.get(j).getVotes() == winner.getVotes()){
+                tieCount++;
+              }
+            }
+
+            if(tieCount > 1){
+              System.out.println("we have a tie!");
+
+              for(int j = 0; j < nominees.size(); j++){
+                if(nominees.get(j).getVotes() == winner.getVotes()){
+                  System.out.println("winner: " + nominees.get(j).getName());
+                }
+              }
+            }
+            else{
+              System.out.println("winner: " + winner.getName());
+            }
+
+            System.out.println("votes: " + winner.getVotes());
+          }
+        }
+      }
+
+      ceremony.completeCeremony();
+
+      System.out.println("\nthank you for attending the " + ceremony.getYear() + " grammys!");
+      System.out.println("this ceremony has been completed.");
+    }
+  } // end hostCeremony()
+
+  // viewPastGrammys()
+  public void viewPastGrammys(){
+    int count = 0;
+
+    System.out.println("\npast grammys ceremonies:");
+
+    for(int i = 0; i < pastGrammys.size(); i++){
+      AwardsCeremony ceremony = pastGrammys.get(i);
+
+      if(ceremony.isCompleted()){
+        count++;
+
+        System.out.println(count + ") " + ceremony.getYear() + " grammys");
+      }
+    }
+
+    if(count == 0){
+      System.out.println("there are no completed ceremonies yet.");
+    }
+  } // end viewPastGrammys()
+  
+  // saveData()
+  public void saveData(){
+    try{
+      ObjectOutputStream fileOutput = new ObjectOutputStream(new FileOutputStream("grammys.dat"));
+
+      fileOutput.writeObject(pastGrammys);
+
+      fileOutput.close();
+
+      System.out.println("\ngrammys data saved successfully!");
+    }
+    catch(IOException e){
+      System.out.println("\nerror saving grammys data.");
+    }
+  } // end saveData()
+
+  // loadData()
+  public void loadData(){
+    try{
+      ObjectInputStream fileInput = new ObjectInputStream(new FileInputStream("grammys.dat"));
+
+      pastGrammys = (ArrayList<AwardsCeremony>) fileInput.readObject();
+
+      fileInput.close();
+
+      System.out.println("\nsaved grammys data loaded successfully!");
+    }
+    catch(FileNotFoundException e){
+      System.out.println("\nno saved grammys data found. starting fresh.");
+    }
+    catch(IOException e){
+      System.out.println("\nerror loading grammys data.");
+    }
+    catch(ClassNotFoundException e){
+      System.out.println("\nunable to load saved grammys data.");
+    }
+  } // end loadData()
 
 } // end Grammys
 

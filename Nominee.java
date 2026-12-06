@@ -1,4 +1,6 @@
-public class Nominee{
+import java.io.Serializable;
+
+public class Nominee implements Serializable{
   private String name;
   private int votes;
 

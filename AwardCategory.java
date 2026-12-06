@@ -1,6 +1,7 @@
 import java.util.ArrayList;
+import java.io.Serializable;
 
-public class AwardCategory{
+public class AwardCategory implements Serializable{
   private String name;
   private ArrayList<Nominee> nominees;
   private boolean voted;
