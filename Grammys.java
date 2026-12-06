@@ -222,10 +222,10 @@ public class Grammys{
       choice = input.nextInt();
 
       if(choice == 1){
-        System.out.println("\nadding a nominee...");
+        addNominee(ceremony);
       }
       else if(choice == 2){
-        System.out.println("\nviewing nominees...");
+        viewNominees(ceremony);
       }
       else if(choice == 3){
         System.out.println("\nremoving a nominee...");
@@ -239,6 +239,81 @@ public class Grammys{
 
     } // end while
   } // end nominationMenu()
+
+  // addNominee()
+  public void addNominee(AwardsCeremony ceremony){
+    ArrayList<AwardCategory> categories = ceremony.getCategories();
+
+    if(categories.isEmpty()){
+      System.out.println("\nthere are no award categories yet.");
+    }
+    else{
+      System.out.println("\nselect an award category:");
+
+      for(int i = 0; i < categories.size(); i++){
+        System.out.println((i + 1) + ") " + categories.get(i).getName());
+      }
+
+      System.out.print("\nplease select a category: ");
+      int choice = input.nextInt();
+
+      if(choice >= 1 && choice <= categories.size()){
+        AwardCategory category = categories.get(choice - 1);
+
+        input.nextLine();
+
+        System.out.print("\nenter nominee name: ");
+        String name = input.nextLine();
+
+        Nominee nominee = new Nominee(name);
+
+        category.addNominee(nominee);
+
+        System.out.println("\n" + name + " has been added to " + category.getName() + "!");
+      }
+      else{
+        System.out.println("\ninvalid category selection.");
+      }
+    }
+  } // end addNominee()
+
+  // viewNominees()
+  public void viewNominees(AwardsCeremony ceremony){
+    ArrayList<AwardCategory> categories = ceremony.getCategories();
+
+    if(categories.isEmpty()){
+      System.out.println("\nthere are no award categories yet.");
+    }
+    else{
+      System.out.println("\nselect an award category:");
+
+      for(int i = 0; i < categories.size(); i++){
+        System.out.println((i + 1) + ") " + categories.get(i).getName());
+      }
+
+      System.out.print("\nplease select a category: ");
+      int choice = input.nextInt();
+
+      if(choice >= 1 && choice <= categories.size()){
+        AwardCategory category = categories.get(choice - 1);
+        ArrayList<Nominee> nominees = category.getNominees();
+
+        if(nominees.isEmpty()){
+          System.out.println("\nthere are no nominees for " + category.getName() + ".");
+        }
+        else{
+          System.out.println("\nnominees for " + category.getName() + ":");
+
+          for(int i = 0; i < nominees.size(); i++){
+            System.out.println((i + 1) + ") " + nominees.get(i).getName());
+          }
+        }
+      }
+      else{
+        System.out.println("\ninvalid category selection.");
+      }
+    }
+  } // end viewNominees()
 
 } // end Grammys
 
